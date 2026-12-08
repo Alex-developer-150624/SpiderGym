@@ -1,30 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Registro - SpiderGym</title>
 </head>
 <body>
 
+<a href="#contenido">Saltar al contenido</a>
+<nav aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="maquinas.html">Máquinas</a>
+    <a href="galeria.html">Galería</a>
+    <a href="formulario.html" aria-current="page">Registro</a>
+</nav>
+
+<main id="contenido">
 <h1>Registro de usuarios - SpiderGym</h1>
+<p>Prueba el formulario con datos inventados. Todos los campos son obligatorios.</p>
 
-<form method="post"
-      onsubmit="event.preventDefault(); alert('Datos válidos en el navegador.');">
-
+<form method="get" action="registro-comprobado.html">
     <fieldset>
         <legend>Datos personales</legend>
 
         <p>
             <label for="email">Correo electrónico *</label><br>
-            <input type="email" id="email" name="email"
+            <input type="email" id="email"
                    required aria-describedby="ayuda-email"><br>
             <small id="ayuda-email">Ejemplo: usuario@gmail.com</small>
         </p>
 
         <p>
             <label for="telefono">Teléfono *</label><br>
-            <input type="tel" id="telefono" name="telefono"
+            <input type="tel" id="telefono"
                    pattern="\+34 [0-9]{3} [0-9]{3} [0-9]{3}"
                    title="Formato: +34 666 777 888"
                    required aria-describedby="ayuda-telefono"><br>
@@ -33,15 +41,15 @@
 
         <p>
             <label for="fecha">Fecha de nacimiento *</label><br>
-            <input type="date" id="fecha" name="fecha"
-                   max="2008-11-17" required
+            <input type="date" id="fecha"
+                   required
                    aria-describedby="ayuda-fecha"><br>
             <small id="ayuda-fecha">Debes tener al menos 18 años.</small>
         </p>
 
         <p>
             <label for="password">Contraseña *</label><br>
-            <input type="password" id="password" name="password"
+            <input type="password" id="password"
                    minlength="8" required
                    aria-describedby="ayuda-password"><br>
             <small id="ayuda-password">Mínimo 8 caracteres.</small>
@@ -52,6 +60,18 @@
     <button type="reset">Limpiar</button>
 
 </form>
+</main>
+
+<script>
+    // La última fecha válida es el día en que ya se han cumplido 18 años.
+    const hoy = new Date();
+    const anio = hoy.getFullYear() - 18;
+    const mes = hoy.getMonth() + 1;
+    const ultimoDia = new Date(anio, mes, 0).getDate();
+    const dia = Math.min(hoy.getDate(), ultimoDia);
+    document.getElementById("fecha").max =
+        anio + "-" + String(mes).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+</script>
 
 </body>
 </html>

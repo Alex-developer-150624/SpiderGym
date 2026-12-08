@@ -1,0 +1,62 @@
+SPIDERGYM · GUION PARA EL VÍDEO DE LA QUINCENA 6
+Alex Olmos Bonastre · LMSGI · Unos 4 minutos
+
+ANTES DE GRABAR
+Abre la carpeta SpiderGym en VS Code y su terminal. Deja abiertas tres pestañas:
+la web pública en Máquinas, el repositorio en GitHub y su pestaña Actions.
+Comprueba que «git status -sb» muestra main sin cambios pendientes.
+El cambio de la tabla que aparece abajo está reservado para hacerlo en cámara.
+
+0:00–0:35 · ENSEÑA LA WEB
+«Hola, soy Alex. En esta práctica he publicado SpiderGym, el proyecto que llevo
+haciendo durante el curso. Esta es la dirección pública. Si entro en Máquinas
+puedo ver la tabla con los tres ejemplos. Voy a fijarme en este título porque
+luego lo voy a cambiar desde mi ordenador».
+Señala «Máquinas por gimnasio - Datos de ejemplo». Abre Galería y enseña una foto.
+
+0:35–1:15 · PRUEBA EL FORMULARIO
+«En Registro se ve el formulario del tema 4. Si pulso Enviar con los campos
+vacíos, el navegador me pide que los complete».
+Pulsa Enviar. Prueba después con alex@example.com, +34 600 123 456,
+01/01/2000 y la contraseña de ejemplo Prueba1234.
+«Ahora sí abre la confirmación. En la dirección no salen ni el correo ni la
+contraseña. GitHub Pages sirve páginas estáticas. Por eso uso GET para abrir
+otra página y los campos no tienen name. Para crear una cuenta de verdad
+haría falta un servidor que guardara los datos».
+
+1:15–2:05 · HAZ EL CAMBIO EN DIRECTO
+En VS Code enseña index.html en la raíz y abre maquinas.html. Busca «<caption>».
+«Este es el proyecto que tengo en mi Mac. En el menú uso rutas relativas, por
+ejemplo formulario.html. Así el enlace funciona también dentro de /SpiderGym/.
+Voy a cambiar el título de la tabla para que se entienda mejor».
+Sustituye solo el texto de la etiqueta, dejando esta línea:
+<caption>Máquinas disponibles por gimnasio</caption>
+Guarda con Cmd + S. Enseña la web pública antes del push: aún tiene el título anterior.
+
+2:05–3:05 · GUARDA LA VERSIÓN Y SÚBELA
+Ejecuta estos comandos de uno en uno en la terminal de VS Code:
+git diff -- maquinas.html
+git add maquinas.html
+git diff --cached
+git commit -m "Aclarar el título de la tabla de máquinas"
+git push origin main
+
+«Primero veo la línea que he cambiado. Con git add preparo ese archivo, y con
+git diff --cached reviso lo que voy a guardar. El commit guarda esa versión en
+el historial de mi ordenador. Con el push la envío a main en GitHub. Si otro
+día modifico algo desde GitHub, usaré git pull antes de seguir en el Mac».
+
+3:05–4:00 · COMPRUEBA LA PUBLICACIÓN
+En GitHub enseña el commit «Aclarar el título de la tabla de máquinas». En
+Settings > Pages enseña main y / (root). En Actions abre el despliegue de ese
+commit. Si tarda, pausa la grabación y reanúdala cuando aparezca la marca verde.
+«GitHub ya tiene mi cambio. Ahora Pages publica esa versión. Voy a volver a
+la misma dirección que enseñé al principio y a recargarla».
+Abre Máquinas en la web pública, recarga y señala «Máquinas disponibles por gimnasio».
+«Antes decía “Máquinas por gimnasio - Datos de ejemplo”. Ahora aparece el título
+que acabo de escribir en VS Code. Así he comprobado que se ha actualizado la web».
+
+ENLACES
+Web: https://alex-developer-150624.github.io/SpiderGym/
+Repositorio: https://github.com/Alex-developer-150624/SpiderGym
+Publicaciones: https://github.com/Alex-developer-150624/SpiderGym/actions
